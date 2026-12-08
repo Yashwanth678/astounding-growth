@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Admin</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-admin="1">
+<div id="login" class="login" hidden>
+  <form class="panel" id="login-form">
+    <h3>Creator login</h3><p class="sub">Enter your admin password (set in config.js).</p>
+    <label>Password<input type="password" id="pw" autocomplete="current-password" autofocus></label>
+    <button class="btn" type="submit">Enter</button><p id="login-msg" class="fb-msg err"></p>
+    <p class="fine"><a href="index.html">← Back to site</a></p>
+  </form>
+</div>
+<div id="app" class="adm" hidden>
+  <aside class="side">
+    <div class="brand"><span>Creator studio</span></div>
+    <button class="nv" data-view="dashboard">▦ Dashboard</button>
+    <button class="nv" data-view="calls">↗ Recommendations</button>
+    <button class="nv" data-view="news">✎ News &amp; views</button>
+    <button class="nv" data-view="publish">⬆ Publish &amp; backup</button>
+    <div class="grow"></div>
+    <div class="pill" id="draft-pill"></div>
+    <a href="index.html" target="_blank">View site ↗</a>
+    <a href="#" id="logout">Log out</a>
+  </aside>
+  <main class="main" id="view"></main>
+</div>
+<script src="config.js"></script><script src="data.js"></script><script src="core.js"></script><script>
+  /* Friendly diagnostics: tells you if one of your files has a typo */
+  (function () {
+    var p = [];
+    if (!window.SITE_CONFIG) p.push('config.js could not be read. It probably has a typo, such as a missing quote " or comma , in the text you edited.');
+    if (!window.SITE_DATA) p.push('data.js could not be read. Replace it with the original file from the zip.');
+    if (!window.IP) p.push('core.js is missing or damaged. Copy it again from the zip.');
+    if (p.length) {
+      var d = document.createElement('div');
+      d.style.cssText = 'background:#fbe3e0;color:#7a1f17;padding:16px 20px;font:15px Courier New,monospace;border-bottom:2px solid #a63a30;position:relative;z-index:99';
+      d.innerHTML = '<b>Admin cannot start:</b><br>' + p.join('<br>');
+      document.body.prepend(d); window.__adminBroken = true;
+    }
+  })();
+</script>
+<script>if (!window.__adminBroken) document.write('<script src="admin.js"><\/script>');</script>
+</body></html>

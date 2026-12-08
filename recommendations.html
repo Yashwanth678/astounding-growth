@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Recommendations</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="recs">
+<header id="site-header"></header>
+<main class="wrap block">
+  <div class="sec-head"><div><h1 class="h1s">Recommendations</h1><p class="sub">Every call I've made, newest first. Tap a card to open it.</p></div></div>
+  <div class="toolbar">
+    <div id="tabs" class="tabs" role="tablist">
+      <button role="tab" data-tab="short">Short term</button><button role="tab" data-tab="long">Long term</button><button role="tab" data-tab="us">US stocks</button>
+    </div>
+    <div class="filter"><span id="count"></span>
+      <select id="status-filter" aria-label="Filter by status"><option value="all">All calls</option><option value="active">Active only</option><option value="past">Past calls (history)</option></select></div>
+  </div>
+  <div id="calls-list" class="vlist"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="config.js"></script><script src="data.js"></script><script src="core.js"></script><script src="site.js"></script>
+</body></html>
